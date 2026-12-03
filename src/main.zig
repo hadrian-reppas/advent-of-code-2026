@@ -1,0 +1,29 @@
+const std = @import("std");
+
+pub fn main(init: std.process.Init) !void {
+    try run(@import("day01.zig"), "day01", init.gpa, init.io);
+}
+
+fn run(
+    comptime module: type,
+    comptime day: []const u8,
+    gpa: std.mem.Allocator,
+    io: std.Io,
+) !void {
+    const input = try std.Io.Dir.cwd().readFileAlloc(
+        io,
+        "inputs/" ++ day ++ ".txt",
+        gpa,
+        .unlimited,
+    );
+    defer gpa.free(input);
+
+    const p1 = try module.part1(gpa, input);
+    const p2 = try module.part2(gpa, input);
+
+    var buffer: [256]u8 = undefined;
+    var stdout_writer = std.Io.File.stdout().writer(io, &buffer);
+    const stdout = &stdout_writer.interface;
+    try stdout.print("{s}:\n  part1: {}\n  part2: {}\n", .{ day, p1, p2 });
+    try stdout.flush();
+}
