@@ -3,6 +3,7 @@ const std = @import("std");
 pub fn main(init: std.process.Init) !void {
     try run(@import("day01.zig"), "day01", init.gpa, init.io);
     try run(@import("day02.zig"), "day02", init.gpa, init.io);
+    try run(@import("day03.zig"), "day03", init.gpa, init.io);
 }
 
 fn run(
