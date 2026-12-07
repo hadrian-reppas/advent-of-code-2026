@@ -6,6 +6,7 @@ pub fn main(init: std.process.Init) !void {
     try run(@import("day03.zig"), "day03", init.gpa, init.io);
     try run(@import("day04.zig"), "day04", init.gpa, init.io);
     try run(@import("day05.zig"), "day05", init.gpa, init.io);
+    try run(@import("day06.zig"), "day06", init.gpa, init.io);
 }
 
 fn run(
@@ -28,6 +29,13 @@ fn run(
     var buffer: [256]u8 = undefined;
     var stdout_writer = std.Io.File.stdout().writer(io, &buffer);
     const stdout = &stdout_writer.interface;
-    try stdout.print("{s}:\n  part1: {}\n  part2: {}\n", .{ day, p1, p2 });
+    try stdout.print(
+        "{s}:\n  part1: " ++ spec(@TypeOf(p1)) ++ "\n  part2: " ++ spec(@TypeOf(p2)) ++ "\n",
+        .{ day, p1, p2 },
+    );
     try stdout.flush();
+}
+
+fn spec(comptime T: type) []const u8 {
+    return if (std.meta.hasMethod(T, "format")) "{f}" else "{}";
 }
