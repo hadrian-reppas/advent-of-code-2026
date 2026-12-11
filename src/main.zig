@@ -7,6 +7,7 @@ pub fn main(init: std.process.Init) !void {
     try run(@import("day04.zig"), "day04", init.gpa, init.io);
     try run(@import("day05.zig"), "day05", init.gpa, init.io);
     try run(@import("day06.zig"), "day06", init.gpa, init.io);
+    try run(@import("day07.zig"), "day07", init.gpa, init.io);
 }
 
 fn run(
