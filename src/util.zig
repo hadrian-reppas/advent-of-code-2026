@@ -24,3 +24,18 @@ pub const Point = struct {
         try writer.print("{d},{d}", .{ self.i, self.j });
     }
 };
+
+pub const SmallString = struct {
+    buffer: [256]u8 = undefined,
+    len: usize = 0,
+
+    pub fn push(self: *SmallString, c: u8) !void {
+        if (self.len == self.buffer.len) return error.StringTooLong;
+        self.buffer[self.len] = c;
+        self.len += 1;
+    }
+
+    pub fn format(self: SmallString, writer: *std.Io.Writer) std.Io.Writer.Error!void {
+        try writer.print("{s}", .{self.buffer[0..self.len]});
+    }
+};
