@@ -39,3 +39,30 @@ pub const SmallString = struct {
         try writer.print("{s}", .{self.buffer[0..self.len]});
     }
 };
+
+pub const Dir = enum {
+    up,
+    down,
+    left,
+    right,
+
+    pub fn opposite(self: Dir) Dir {
+        return switch (self) {
+            .up => .down,
+            .down => .up,
+            .left => .right,
+            .right => .left,
+        };
+    }
+
+    pub fn step(self: Dir, index: usize, width: usize, height: usize) ?usize {
+        const i = index / width;
+        const j = index % width;
+        return switch (self) {
+            .up => if (i > 0) index - width else null,
+            .down => if (i + 1 < height) index + width else null,
+            .left => if (j > 0) index - 1 else null,
+            .right => if (j + 1 < width) index + 1 else null,
+        };
+    }
+};
